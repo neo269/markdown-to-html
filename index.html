@@ -1319,15 +1319,15 @@ return Ke}()
 <script>
 const $=id=>document.getElementById(id);
 const sample="# Hello\n\nType **Markdown** on the left and see *HTML* on the right.\n\n- One\n- Two\n\n> A quote\n\n```js\nconst a = 1;\n```\n\n| Name | Value |\n|------|-------|\n| A | 1 |\n";
-const baseCss="body{font-family:system-ui,sans-serif;line-height:1.6;max-width:760px;margin:0 auto;padding:16px}\nimg{max-width:100%}\npre{background:#f2f2f2;padding:12px;overflow:auto}\nblockquote{border-left:4px solid #ccc;margin-left:0;padding-left:12px;color:#555}\ntable{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 10px}";
+const baseCss="body,h1,h2,h3,h4,h5,h6,table{font-family:'Times New Roman',serif;font-size:14pt}\nbody{line-height:1.6;max-width:760px;margin:0 auto;padding:16px}\nimg{max-width:100%}\npre{background:#f2f2f2;padding:12px;overflow:auto}\nblockquote{border-left:4px solid #ccc;margin-left:0;padding-left:12px;color:#555}\ntable{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 10px}";
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 $('md').value=store.get('md')??sample;
-$('css').value=store.get('css')??baseCss;
+$('css').value=store.get('css2')??baseCss;
 const body=()=>DOMPurify.sanitize(marked.parse($('md').value.replace(/^(<(div|p)\b[^>\n]*>)(.*)(<\/\2>)[ \t\r]*$/gm,(m,o,t,inner,c)=>o+marked.parseInline(inner)+c)));
 const colored=()=>{const d=new DOMParser().parseFromString(body(),'text/html');d.querySelectorAll('pre code[class*=language-]').forEach(c=>{const l=c.className.match(/language-([\w+#-]+)/)?.[1];if(l&&hljs.getLanguage(l))c.innerHTML=hljs.highlight(c.textContent,{language:l}).value});return d.body.innerHTML};
 const theme="pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}/*!\n  Theme: GitHub\n  Description: Light theme as seen on github.com\n  Author: github.com\n  Maintainer: @Hirse\n  Updated: 2021-05-15\n\n  Outdated base version: https://github.com/primer/github-syntax-light\n  Current colors taken from GitHub's CSS\n*/.hljs{color:#24292e;background:#fff}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#d73a49}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#6f42c1}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#005cc5}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#032f62}.hljs-built_in,.hljs-symbol{color:#e36209}.hljs-code,.hljs-comment,.hljs-formula{color:#6a737d}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#22863a}.hljs-subst{color:#24292e}.hljs-section{color:#005cc5;font-weight:700}.hljs-bullet{color:#735c0f}.hljs-emphasis{color:#24292e;font-style:italic}.hljs-strong{color:#24292e;font-weight:700}.hljs-addition{color:#22863a;background-color:#f0fff4}.hljs-deletion{color:#b31d28;background-color:#ffeef0}";
 const page=()=>'<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>\n'+theme+'\n'+$('css').value.replace(/<\/style/gi,'<\\/style')+'\n</style>\n</head>\n<body>\n'+colored()+'</body>\n</html>\n';
-function render(){$('raw').value=body();$('view').srcdoc=page();store.set('md',$('md').value);store.set('css',$('css').value)}
+function render(){$('raw').value=body();$('view').srcdoc=page();store.set('md',$('md').value);store.set('css2',$('css').value)}
 $('md').oninput=$('css').oninput=render;render();
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>b.parentNode.querySelectorAll('[data-show]').forEach(x=>{x.classList.toggle('on',x===b);$(x.dataset.show).hidden=x!==b}));
 $('copy').onclick=async()=>{const t=body();try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy HTML',1500)};
@@ -1337,6 +1337,7 @@ $('docs').onclick=()=>{const d=new DOMParser().parseFromString(colored(),'text/h
 d.querySelectorAll('[align]').forEach(x=>x.style.textAlign=x.getAttribute('align'));
 d.querySelectorAll('table').forEach(x=>x.style.borderCollapse='collapse');
 d.querySelectorAll('td,th').forEach(x=>{x.style.border='1px solid #999';x.style.padding='4px 8px'});
+d.body.querySelectorAll('*').forEach(x=>{x.style.fontFamily=x.closest('pre,code')?'Courier New':'Times New Roman';x.style.fontSize='14pt'});
 const put=e=>{e.clipboardData.setData('text/html',d.body.innerHTML);e.clipboardData.setData('text/plain',d.body.textContent);e.preventDefault()};
 document.addEventListener('copy',put);const ok=document.execCommand('copy');document.removeEventListener('copy',put);
 $('docs').textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>$('docs').textContent='Copy for Google Docs',1500)};
