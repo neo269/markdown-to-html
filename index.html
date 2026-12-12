@@ -16,7 +16,7 @@ textarea{padding:12px;font:14px/1.5 ui-monospace,monospace;resize:none;color:#1c
 dialog{border:0;border-radius:10px;max-width:520px;width:92%}td{padding:4px 12px 4px 0;vertical-align:top}code{background:#eef0ec;padding:1px 4px}
 @media(max-width:760px){main{grid-template-columns:1fr;height:auto}section{height:70vh}}
 </style></head><body>
-<header><h1>Markdown → HTML</h1>
+<header><h1>Markdown → HTML · v3 (TNR 14)</h1>
 <button id="open">Open .md</button><button id="help">Cheatsheet</button>
 <input type="file" id="file" accept=".md,.markdown,.txt" hidden></header>
 <main>
@@ -24,7 +24,7 @@ dialog{border:0;border-radius:10px;max-width:520px;width:92%}td{padding:4px 12px
 <textarea id="md" spellcheck="false" aria-label="Markdown"></textarea>
 <textarea id="css" spellcheck="false" aria-label="Custom CSS" hidden></textarea></section>
 <section><nav><button class="on" data-show="view">Preview</button><button data-show="raw">Raw HTML</button>
-<button id="docs">Copy for Google Docs (TNR 14 v2)</button><button id="copy">Copy HTML</button><button id="save">Download .html</button></nav>
+<button id="docs">Copy for Google Docs (TNR 14)</button><button id="copy">Copy HTML</button><button id="save">Download .html</button></nav>
 <iframe id="view" sandbox title="Preview"></iframe>
 <textarea id="raw" readonly aria-label="Raw HTML" hidden></textarea></section>
 </main>
@@ -1349,7 +1349,7 @@ t.replaceWith(x);x.append(t);mine.add(x)});
 d.body.querySelectorAll('span,strong,b,em,i,del,s').forEach(n=>{if(!mine.has(n)&&!n.closest('pre'))n.replaceWith(...n.childNodes)});
 const put=e=>{e.clipboardData.setData('text/html',d.body.innerHTML);e.clipboardData.setData('text/plain',d.body.textContent);e.preventDefault()};
 document.addEventListener('copy',put);const ok=document.execCommand('copy');document.removeEventListener('copy',put);
-$('docs').textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>$('docs').textContent='Copy for Google Docs (TNR 14 v2)',1500)};
+$('docs').textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>$('docs').textContent='Copy for Google Docs (TNR 14)',1500)};
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];if(f){$('md').value=await f.text();render()}e.target.value=''};
 $('clear').onclick=()=>{if(confirm('Clear the Markdown?')){$('md').value='';render()}};
